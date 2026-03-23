@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Lab10 68103024 Manitchanan Pitlaengam 003</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
+
+  <style>
+    /* CSS ทั้งหมดของคุณถูกรวมไว้ที่นี่ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    li { list-style-type: none; }
+    a { color: #333; text-decoration: none; }
+    img { width: 100%; height: auto; display: block; }
+    body { font-family: 'Roboto Condensed', sans-serif; }
+
+    #headerInner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    #logo img { max-width: 260px; height: auto; }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a:hover { color: #a17c5e; }
+
+    .button {
+      background-color: #dcb12f;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    /* Carousel / Banner */
+    .carousel-item {
+      height: 500px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .carousel-image-1 { background-image: url('images/pic14.jpg'); background-size: cover; }
+    .carousel-image-2 { background-image: url('images/pic13.jpg'); background-size: cover; }
+    .carousel-image-3 { background-image: url('images/pic10.jpg'); background-size: cover; }
+
+    /* Contents Layout */
+    #contents {
+      width: 90%;
+      max-width: 1200px;
+      margin: 50px auto 100px;
+      display: flex;
+      gap: 50px;
+    }
+
+    #menu { width: 70%; }
+    #menu h2 { text-align: center; margin-bottom: 20px; }
+    #menu ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    #menu li {
+      width: 30%;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    #menu li:hover { transform: scale(1.05); }
+
+    #menu .new::before {
+      content: "NEW";
+      color: #fff;
+      background-color: #B01717;
+      padding: 5px 10px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    /* Info Sidebar */
+    #info {
+      width: 30%;
+      background-color: #f8f3f0;
+      padding: 30px;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    #info li {
+      margin-bottom: 15px;
+      border-bottom: 1px dashed #d0baa8;
+      padding-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #5a412d;
+      padding: 20px 0;
+      color: white;
+    }
+
+    #footerInner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    #footerInner ul { display: flex; gap: 20px; }
+
+    @media screen and (max-width: 768px) {
+      #contents { flex-direction: column; }
+      #menu, #info { width: 100%; }
+      #menu li { width: 45%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div id="headerInner">
+      <div id="logo"><a href="#"><img src="images/logo.png" alt="IA CAFE"></a></div>
+      <nav>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Access</a></li>
+          <li><a href="#" class="button">Reservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="slider">
+    <div id="mySlider" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mySlider" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#mySlider" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#mySlider" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item carousel-image-1 active">
+          <div class="carousel-caption d-none d-sm-block">
+            <h1 class="display-3">COFFEE DRINKERS MAKE BETTER LOVERS</h1>
+          </div>
+        </div>
+        <div class="carousel-item carousel-image-2">
+          <div class="carousel-caption d-none d-sm-block">
+            <h1 class="display-3">COFFEE DRINKERS MAKE BETTER LOVERS</h1>
+          </div>
+        </div>
+        <div class="carousel-item carousel-image-3">
+          <div class="carousel-caption d-none d-sm-block">
+            <h1 class="display-3">COFFEE DRINKERS MAKE BETTER LOVERS</h1>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#mySlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#mySlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <main>
+    <div id="contents">
+      <section id="menu">
+        <h2>Menu</h2>
+        <ul>
+          <li class="new">
+            <a href="#"><figure><img src="https://cdn.shopify.com/s/files/1/0778/0591/2351/files/making_matcha_latte_1024x1024.jpg?v=1741520265" alt=""><figcaption>Matcha Latte</figcaption></figure></a>
+          </li>
+          <li>
+            <a href="#"><figure><img src="https://cdn.shopify.com/s/files/1/0778/0591/2351/files/coconut_coffee_in_cafe_1024x1024.jpg?v=1741520264" alt=""><figcaption>Coconut Coffee</figcaption></figure></a>
+          </li>
+          <li>
+            <a href="#"><figure><img src="https://cdn.shopify.com/s/files/1/0778/0591/2351/files/Coffee_Cheers_Among_Friends_at_Cafe_1024x1024.jpg?v=1741520265" alt=""><figcaption>Iced Americano</figcaption></figure></a>
+          </li>
+          <li>
+            <a href="#"><figure><img src="https://agarmermaid.com/wp-content/uploads/2022/04/shutterstock_1230987928-1-1024x683.jpg.webp" alt=""><figcaption>Chocolate brownie</figcaption></figure></a>
+          </li>
+          <li class="new">
+            <a href="#"><figure><img src="https://www.tasteofhome.com/wp-content/uploads/2025/01/Strawberry-Tart_EXPS_FT19_36705_F_1206_2.jpg?fit=750%2C750" alt=""><figcaption>Strawberry Tart</figcaption></figure></a>
+          </li>
+          <li>
+            <a href="#"><figure><img src="https://static.thairath.co.th/media/Dtbezn3nNUxytg04N1L76mnM2ZgrFLOEhFEn5x8PScJtHO.webp" alt=""><figcaption>Cookies</figcaption></figure></a>
+          </li>
+        </ul>
+      </section>
+
+      <aside id="info">
+        <h2>Information</h2>
+        <ul>
+          <li><span>20XX.01.01</span><p>Sample information text</p></li>
+          <li><span>20XX.01.01</span><p>Sample information text</p></li>
+          <li><span>20XX.01.01</span><p>Sample information text</p></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div id="footerInner">
+      <p>68103024 &copy; Manitchanan Pitlaengam</p>
+      <ul>
+        <li><a href="#">Access</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
